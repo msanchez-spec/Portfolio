@@ -1,12 +1,408 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Game Dev | Prénom Nom</title>
+    <style>
+        :root {
+            --bg: #0d0f17;
+            --surface: #161b29;
+            --surface-hover: #1f263a;
+            --accent: #7c3aed;
+            --accent-glow: rgba(124, 58, 237, 0.35);
+            --secondary: #06b6d4;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #2a334d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(13, 15, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+            .logo span {
+                color: var(--secondary);
+            }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+            .nav-links a:hover {
+                color: var(--text);
+            }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+        }
+
+        .badge-role {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            color: var(--secondary);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+            }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+            margin-left: 0.75rem;
+        }
+
+            .btn-outline:hover {
+                background: var(--surface);
+            }
+
+        /* Sections */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            h2::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--border);
+            }
+
+        /* Grille de Projets */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                border-color: var(--accent);
+            }
+
+        .card-banner {
+            height: 170px;
+            background: linear-gradient(135deg, #1e1b4b, #0e7490);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Si tu mets une vraie image dans .card-banner */
+            .card-banner img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .project-context {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(13, 15, 23, 0.8);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .card-body h3 {
+                font-size: 1.25rem;
+                margin-bottom: 0.5rem;
+            }
+
+        .card-role {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-body p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            flex: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .card-links {
+            display: flex;
+            gap: 0.75rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+            .card-links a {
+                flex: 1;
+                text-align: center;
+                padding: 0.5rem;
+                border-radius: 6px;
+                text-decoration: none;
+                font-size: 0.88rem;
+                font-weight: 600;
+                transition: background 0.2s;
+            }
+
+        .link-code {
+            background: rgba(124, 58, 237, 0.15);
+            color: #c4b5fd;
+        }
+
+            .link-code:hover {
+                background: rgba(124, 58, 237, 0.3);
+            }
+
+        .link-play {
+            background: rgba(6, 182, 212, 0.15);
+            color: #67e8f9;
+        }
+
+            .link-play:hover {
+                background: rgba(6, 182, 212, 0.3);
+            }
+
+        /* Compétences */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 12px;
+        }
+
+            .skill-box h4 {
+                color: var(--secondary);
+                margin-bottom: 0.5rem;
+            }
+
+            .skill-box p {
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>Mon Portfolio</h1>
-</body>
-</html>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">PRÉNOM<span>.DEV</span></a>
+            <div class="nav-links">
+                <a href="#projets">Projets</a>
+                <a href="#competences">Compétences</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="badge-role">Étudiant en Game Programming / Game Design</div>
+            <h1>Création d'expériences interactives & mécaniques de jeu</h1>
+            <p>
+                Actuellement étudiant en école supérieure de jeu vidéo, voici une sélection de mes prototypes, game jams et projets d'équipe réalisés en cours.
+            </p>
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="https://github.com" target="_blank" class="btn btn-outline">Mon GitHub</a>
+        </div>
+
+        <section id="projets">
+            <h2>Projets Universitaires & Jams</h2>
+            <div class="projects-grid">
+
+                <!-- PROJET 1 -->
+                <article class="card">
+                    <div class="card-banner">
+                        <!-- Remplace l'emoji par <img src="images/projet1.jpg" alt="Aperçu du jeu"> -->
+                        🎮
+                        <span class="project-context">Projet S2 • Équipe de 4</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Nom du Projet 1</h3>
+                        <div class="card-role">Rôle : Gameplay Programmer & UI</div>
+                        <p>
+                            Action-platformer 2D nerveux avec système de dash, gestion des collisions personnalisée et IA d'ennemis à états (FSM).
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Unity</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">Git</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/projet-1" target="_blank" class="link-code">Code GitHub</a>
+                            <a href="https://itch.io" target="_blank" class="link-play">Jouer / Build</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJET 2 -->
+                <article class="card">
+                    <div class="card-banner" style="background: linear-gradient(135deg, #311042, #831843);">
+                        🚀
+                        <span class="project-context">Game Jam 48h</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Nom du Projet 2</h3>
+                        <div class="card-role">Rôle : Solo Dev</div>
+                        <p>
+                            Jeu de survie spatiale généré procéduralement réalisé en 48 heures. Gestion de la physique, vagues d'ennemis et système d'améliorations.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Unreal Engine 5</span>
+                            <span class="tag">C++ / Blueprints</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/projet-2" target="_blank" class="link-code">Code GitHub</a>
+                            <a href="https://github.com/projet-2/releases" target="_blank" class="link-play">Télécharger</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJET 3 -->
+                <article class="card">
+                    <div class="card-banner" style="background: linear-gradient(135deg, #064e3b, #0f766e);">
+                        ⚔️
+                        <span class="project-context">Projet Moteur • C++</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Mini-Moteur / Jeu Arcade</h3>
+                        <div class="card-role">Rôle : Engine & Tools</div>
+                        <p>
