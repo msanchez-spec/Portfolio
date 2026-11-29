@@ -1,0 +1,16 @@
+../../Assets/BackGround/Level2End.gif
+../../Assets/BackGround/Level3End.gif
+# Level 3
+
+.........
+..D.D.D..
+.YX.X.XY.
+Y.......Y
+..O.O.O..
+.........
+..DD.DD..
+.........
+.O..O..O.
+XOXOOOXOX
+
+

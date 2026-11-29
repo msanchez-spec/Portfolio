@@ -1,0 +1,16 @@
+#define WIDTH 800
+#define HEIGHT 800
+#define CENTER_X WIDTH/2
+#define CENTER_Y HEIGHT/2
+
+#define TARGET_FPS 60
+#define TARGET_DELTA_TIME 1.f / TARGET_FPS
+
+#define PLAYER_FIRERATE 0.2f
+#define ENEMY_FIRERATE 0.3f
+
+#define PLAYER_HEALTH 1000
+#define PLAYER_PROJECTILE_DAMAGE 10
+
+#define DEBUG false
+#define BOSS_DEBUG false

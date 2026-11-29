@@ -1,0 +1,37 @@
+{
+    "projects": {
+        "STU": {
+          "additionalDependencies": [
+            "SDL2.lib",
+            "SDL2main.lib",
+            "SDL2_image.lib",
+            "SDL2_ttf.lib",
+            "SDL2_mixer.lib"
+          ],
+          "additionalIncludeDirectories": [
+            "../../lib/SDL2/include",
+            "../../lib/SDL2_image/include",
+            "../../lib/SDL2_ttf/include",
+            "../../lib/SDL2_mixer/include"
+          ],
+          "additionalLibraryDirectories": [
+            "../../lib/SDL2/lib/x64",
+            "../../lib/SDL2_image/lib/x64",
+            "../../lib/SDL2_ttf/lib/x64",
+            "../../lib/SDL2_mixer/lib/x64"
+          ],
+            "dependencies": [],
+            "dependents": [],
+            "guid": "42E86152-6B23-0FF5-465A-318E0E0002EE",
+            "lib": false,
+            "pch": false,
+            "preprocessorDefinitions": [],
+            "vcpkg": false,
+            "window": false
+        }
+    },
+    "solution_guid": "51B5695F-7B22-1708-7D77-52B5548538EB",
+    "solution_name": "STU-PeterVystavel-Projet",
+    "startup_project": "STU",
+    "version": "1.17.4"
+}

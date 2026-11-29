@@ -1,0 +1,16 @@
+Entity :
+posX, poY
+width, height
+speed
+sprite (class Image)
+collider (class Geometry)
+
+Bonus :
+enum class bonusType
+
+Projectile :
+enum class projectileType
+
+Character :
+health, maxHealth
+projectileType
